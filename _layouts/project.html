@@ -1,0 +1,99 @@
+---
+layout: default
+---
+<article class="project-page">
+  <header class="project-header page-width">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/work/' | relative_url }}">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>No. {{ page.order | prepend: '0' | slice: -2, 2 }}</span>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.domain }}</span>
+    </nav>
+    <div class="project-header-grid">
+      <div class="project-title-block" data-reveal>
+        <p class="eyebrow">{{ page.domain }}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.subtitle %}<p class="project-subtitle">{{ page.subtitle }}</p>{% endif %}
+      </div>
+      <aside class="project-facts" data-reveal>
+        <dl>
+          <div><dt>Date</dt><dd>{{ page.project_date }}</dd></div>
+          <div><dt>Areas</dt><dd>{{ page.categories | join: ' · ' }}</dd></div>
+          <div><dt>Tools</dt><dd>{{ page.tools }}</dd></div>
+          {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+          {% if page.repo %}<div><dt>Code</dt><dd><a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a></dd></div>{% endif %}
+        </dl>
+      </aside>
+    </div>
+  </header>
+
+  <figure class="project-plate page-width" data-reveal>
+    <div class="plate-frame plate-frame--{{ page.plate }}">
+      <span class="plate-index">Fig. {{ page.order | prepend: '0' | slice: -2, 2 }}</span>
+      {% include plate.html kind=page.plate alt=page.plate_caption %}
+    </div>
+    <figcaption>
+      <span class="fig-label">Figure {{ page.order }}</span>
+      <span>{{ page.plate_caption }}</span>
+    </figcaption>
+    <p class="plate-scroll-hint">Scroll diagram horizontally <span aria-hidden="true">→</span></p>
+  </figure>
+
+  {% if page.stats %}
+  <section class="project-stats page-width" aria-label="Key figures" data-reveal>
+    {% for stat in page.stats %}
+    <div class="stat">
+      <strong>{{ stat.value }}</strong>
+      <span>{{ stat.label }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="project-body page-width">
+    <aside class="project-margin" data-reveal>
+      {% if page.margin_note %}<p class="margin-note">{{ page.margin_note }}</p>{% endif %}
+      <div class="margin-links">
+        <a href="{{ '/work/' | relative_url }}"><span aria-hidden="true">←</span> All work</a>
+        {% if page.repo %}<a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    </aside>
+    <div class="prose" data-reveal>
+      {{ content }}
+    </div>
+  </div>
+
+  {% assign projects = site.projects | sort: 'order' %}
+  {% assign prev = false %}
+  {% assign next = false %}
+  {% for project in projects %}
+    {% if project.url == page.url %}
+      {% assign current_i = forloop.index0 %}
+      {% assign prev_i = current_i | minus: 1 %}
+      {% assign next_i = current_i | plus: 1 %}
+      {% if prev_i >= 0 %}{% assign prev = projects[prev_i] %}{% endif %}
+      {% if next_i < projects.size %}{% assign next = projects[next_i] %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  <nav class="project-pagination page-width" aria-label="Project navigation">
+    {% if prev %}
+    <a class="project-pager project-pager--prev" href="{{ prev.url | relative_url }}">
+      <span class="pager-arrow" aria-hidden="true">←</span>
+      <span class="pager-copy">
+        <span class="label">Previous project</span>
+        <strong>{{ prev.title }}</strong>
+      </span>
+    </a>
+    {% else %}<span class="project-pager-spacer"></span>{% endif %}
+    {% if next %}
+    <a class="project-pager project-pager--next" href="{{ next.url | relative_url }}">
+      <span class="pager-copy">
+        <span class="label">Next project</span>
+        <strong>{{ next.title }}</strong>
+      </span>
+      <span class="pager-arrow" aria-hidden="true">→</span>
+    </a>
+    {% endif %}
+  </nav>
+</article>

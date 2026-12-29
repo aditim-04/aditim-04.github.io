@@ -1,0 +1,25 @@
+{% assign url = page.url | default: '' %}
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Aditi Mishra, home">
+      <span class="wordmark-name">Aditi Mishra</span>
+      <span class="wordmark-sub">CS · IISER Bhopal</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="{{ '/work/' | relative_url }}" {% if url contains '/work/' %}aria-current="page"{% endif %}>Work</a>
+      <a href="{{ '/about/' | relative_url }}" {% if url contains '/about/' %}aria-current="page"{% endif %}>About</a>
+      <a href="{{ '/notes/' | relative_url }}" {% if url contains '/notes/' %}aria-current="page"{% endif %}>Notes</a>
+      <a href="{{ '/contact/' | relative_url }}" {% if url contains '/contact/' %}aria-current="page"{% endif %}>Contact</a>
+      <div class="mobile-nav-meta">
+        <p>Bengaluru, Karnataka, India</p>
+        <a href="mailto:aditi23@iiserb.ac.in">aditi23@iiserb.ac.in</a>
+        <a href="https://github.com/aditim-04" target="_blank" rel="noopener noreferrer">github.com/aditim-04 ↗</a>
+      </div>
+    </nav>
+    <p class="header-place">Bengaluru, India</p>
+  </div>
+</header>

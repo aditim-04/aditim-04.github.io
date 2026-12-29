@@ -1,0 +1,54 @@
+---
+layout: default
+title: Notes
+permalink: /notes/
+body_class: notes
+description: Notes by Aditi Mishra. Nothing has been published yet.
+---
+{% assign posts = site.posts | sort: 'date' | reverse %}
+<header class="page-hero page-width">
+  <div class="notes-hero">
+    <h1>Notes</h1>
+    <p>I haven't published anything here yet. When I finish a note, it will appear on this page.</p>
+  </div>
+</header>
+
+<div class="page-width notes-page">
+  {% if posts.size > 0 %}
+  <div class="notes-list">
+    {% for post in posts %}
+    <a class="notes-list-item" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+      <div>
+        <h2>{{ post.title }}</h2>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      </div>
+      <span aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="notes-empty">
+    <div class="notes-empty-note" data-reveal>
+      <span class="label">Status</span>
+      <p><strong>Nothing published yet.</strong></p>
+      <p>Drafts stay private until they are finished. A finished note will get a date and a page here.</p>
+      <p>Until then, the project pages are the longest things I've written down.</p>
+      <a class="text-link" href="{{ '/work/' | relative_url }}">Read the project pages <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="notes-sheet" data-reveal>
+      <div class="notes-sheet-head">
+        <span class="label">Topics</span>
+        <span class="label">Planned</span>
+      </div>
+      <p class="notes-sheet-intro">Possible topics for future notes.</p>
+      <ul class="notes-rubrics">
+        <li><span class="num">01</span><div><strong>Technical notes</strong><small>Notes from papers I'm reading or things I'm building, including implementation details.</small></div><span class="status">Planned</span></li>
+        <li><span class="num">02</span><div><strong>Research notes</strong><small>Questions and updates from ongoing work that don't fit on a project page.</small></div><span class="status">Planned</span></li>
+        <li><span class="num">03</span><div><strong>Experiments</strong><small>Small tests, sketches and visual studies.</small></div><span class="status">Planned</span></li>
+        <li><span class="num">04</span><div><strong>Design notes</strong><small>Occasional notes on typography, layout, illustration and other things I'm reading.</small></div><span class="status">Planned</span></li>
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,330 @@
+{% assign kind = include.kind %}
+{% if include.decorative %}
+<svg class="plate-svg plate-svg--{{ kind }}" viewBox="0 0 800 460" aria-hidden="true" focusable="false">
+{% else %}
+<svg class="plate-svg plate-svg--{{ kind }}" viewBox="0 0 800 460" role="img" aria-label="{{ include.alt | default: 'Project method diagram' | escape }}" focusable="false">
+{% endif %}
+{% case kind %}
+{% when 'nir' %}
+  <rect class="p-line" x="34" y="34" width="732" height="392" rx="0"/>
+  <text class="p-label" x="54" y="62">FIG. 01 / NIR → RGB COLOURISATION</text>
+  <text class="p-label p-end" x="746" y="62">TEMPORAL · CONDITIONED</text>
+  <line class="p-hair" x1="54" y1="78" x2="746" y2="78"/>
+  <defs><marker id="arrow-nir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+
+  <!-- NIR input frame -->
+  <rect class="p-frame p-frame--grey" x="54" y="140" width="104" height="96"/>
+  <rect class="p-frame p-frame--grey2" x="68" y="126" width="104" height="96"/>
+  <line class="p-line" x1="84" y1="168" x2="152" y2="168"/>
+  <circle class="p-fill-grey" cx="134" cy="146" r="7"/>
+  <path class="p-line" d="M84 196 L108 172 L124 186 L144 164 L162 184"/>
+  <text class="p-label" x="68" y="242">NIR FRAME t</text>
+
+  <path class="p-arrow" d="M172 178 H208" marker-end="url(#arrow-nir)"/>
+
+  <!-- RGB conditioning into feature injection -->
+  <rect class="p-box p-box--clay" x="208" y="102" width="170" height="32"/>
+  <text class="p-label p-mid" x="293" y="122">RGB CONDITIONING</text>
+  <path class="p-arrow" d="M293 134 V146" marker-end="url(#arrow-nir)"/>
+
+  <rect class="p-box" x="208" y="146" width="170" height="64"/>
+  <text class="p-label" x="222" y="168">FEATURE INJECTION</text>
+  <text class="p-text" x="222" y="188">RGB cues into the</text>
+  <text class="p-text" x="222" y="204">feature stream</text>
+
+  <path class="p-arrow" d="M378 178 H416" marker-end="url(#arrow-nir)"/>
+
+  <!-- gate -->
+  <rect class="p-box" x="416" y="146" width="166" height="64"/>
+  <text class="p-label" x="430" y="168">CHANGE-AWARE GATE</text>
+  <text class="p-text" x="430" y="188">history + fresh</text>
+  <text class="p-text" x="430" y="204">frame evidence</text>
+
+  <path class="p-arrow" d="M582 178 H624" marker-end="url(#arrow-nir)"/>
+
+  <!-- RGB output frames -->
+  <rect class="p-frame p-frame--sage" x="610" y="140" width="104" height="96"/>
+  <rect class="p-frame p-frame--ochre" x="624" y="126" width="104" height="96"/>
+  <line class="p-line" x1="640" y1="168" x2="708" y2="168"/>
+  <circle class="p-fill-accent" cx="690" cy="146" r="7"/>
+  <path class="p-line" d="M640 196 L664 172 L680 186 L700 164 L718 184"/>
+  <text class="p-label" x="624" y="242">RGB FRAME t</text>
+
+  <!-- causal memory loop -->
+  <rect class="p-box p-box--cream" x="322" y="256" width="218" height="62"/>
+  <text class="p-label" x="338" y="279">CAUSAL FEATURE MEMORY</text>
+  <text class="p-text" x="338" y="301">built only from past frames</text>
+  <path class="p-arrow" d="M450 256 V210" marker-end="url(#arrow-nir)"/>
+  <text class="p-label" x="458" y="236">HISTORY</text>
+  <path class="p-arrow" d="M508 210 V256" marker-end="url(#arrow-nir)"/>
+  <text class="p-label" x="516" y="236">STATE t+1</text>
+
+  <!-- validation and deployment -->
+  <line class="p-hair" x1="54" y1="332" x2="746" y2="332"/>
+  <text class="p-label" x="54" y="352">DOCUMENTED VALIDATION</text>
+  <text class="p-serif p-big" x="54" y="392">~1.78M</text>
+  <text class="p-label p-sub" x="54" y="410">PARAMETERS</text>
+  <text class="p-serif p-big" x="252" y="392">21.33</text>
+  <text class="p-label p-sub" x="252" y="410">PSNR</text>
+  <text class="p-serif p-big" x="402" y="392">0.822</text>
+  <text class="p-label p-sub" x="402" y="410">SSIM</text>
+  <text class="p-label p-end" x="746" y="352">EXPORTED &amp; EVALUATED ON</text>
+  <text class="p-text p-end" x="746" y="376">ONNX Runtime · TensorRT</text>
+  <text class="p-text p-end" x="746" y="394">Core ML</text>
+
+{% when 'feddrift' %}
+  <rect class="p-line" x="34" y="34" width="732" height="392" rx="0"/>
+  <text class="p-label" x="54" y="62">FIG. 02 / FEDERATED DIFFUSION</text>
+  <text class="p-label p-end" x="746" y="62">TIMESTEP DRIFT · SKETCHEDREGMEAN</text>
+  <line class="p-hair" x1="54" y1="78" x2="746" y2="78"/>
+  <defs><marker id="arrow-fd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+
+  <!-- timestep axis -->
+  <line class="p-line" x1="60" y1="202" x2="514" y2="202" marker-end="url(#arrow-fd)"/>
+  <text class="p-label" x="60" y="224">t = T · NOISE</text>
+  <text class="p-label p-end" x="514" y="224">t = 0 · CLEAN</text>
+  <text class="p-label p-mid" x="287" y="244">DIFFUSION TIMESTEP</text>
+
+  <!-- client gradient vectors per timestep -->
+  {% for col in (0..4) %}
+  {% assign c2 = col | times: 2 %}
+  {% assign c3 = col | times: 3 %}
+  {% assign c4 = col | times: 4 %}
+  {% assign c6 = col | times: 6 %}
+  {% assign xa = c2 | plus: 18 %}
+  {% assign ya = 140 | minus: c3 %}
+  {% assign xb = c3 | minus: 22 %}
+  {% assign yb = 152 | plus: c2 %}
+  {% assign xc = c6 | plus: 10 %}
+  {% assign yc = 184 | minus: c4 %}
+  <g transform="translate({{ col | times: 90 | plus: 90 }} 0)">
+    <line class="p-hair" x1="0" y1="108" x2="0" y2="194" stroke-dasharray="2 5"/>
+    <text class="p-label p-mid" x="0" y="98">STEP {{ col | plus: 1 }}</text>
+    <line class="p-vector p-vector--a" x1="0" y1="170" x2="{{ xa }}" y2="{{ ya }}"/>
+    <circle class="p-fill-ink" cx="{{ xa }}" cy="{{ ya }}" r="3"/>
+    <line class="p-vector p-vector--b" x1="0" y1="170" x2="{{ xb }}" y2="{{ yb }}"/>
+    <circle class="p-fill-clay" cx="{{ xb }}" cy="{{ yb }}" r="3"/>
+    <line class="p-vector p-vector--c" x1="0" y1="170" x2="{{ xc }}" y2="{{ yc }}"/>
+    <circle class="p-fill-accent" cx="{{ xc }}" cy="{{ yc }}" r="3"/>
+  </g>
+  {% endfor %}
+
+  <!-- FID card -->
+  <rect class="p-box" x="548" y="96" width="198" height="144"/>
+  <text class="p-label" x="564" y="118">REPORTED FID</text>
+  <text class="p-serif" x="564" y="150" font-size="24">43.65</text>
+  <text class="p-label" x="564" y="166">FEDAVG</text>
+  <path class="p-arrow" d="M630 143 H648" marker-end="url(#arrow-fd)"/>
+  <text class="p-serif p-accent" x="656" y="150" font-size="24">41.27</text>
+  <text class="p-label" x="656" y="166">ADAPTIVE</text>
+  <text class="p-label" x="656" y="180">REGMEAN</text>
+  <line class="p-hair" x1="564" y1="190" x2="730" y2="190"/>
+  <text class="p-text" x="564" y="210">Warm-started · CIFAR-10</text>
+  <text class="p-text" x="564" y="226">Non-IID DDPM</text>
+
+  <!-- SketchedRegMean aggregation -->
+  <line class="p-hair" x1="54" y1="258" x2="746" y2="258"/>
+  <rect class="p-box" x="54" y="276" width="176" height="68"/>
+  <text class="p-label" x="68" y="296">CLIENTS</text>
+  <text class="p-text" x="68" y="316">C1 · C2 · C3</text>
+  <text class="p-label p-accent" x="68" y="332">RANDOM SKETCHES</text>
+
+  <path class="p-arrow" d="M230 310 H248" marker-end="url(#arrow-fd)"/>
+
+  <rect class="p-box p-box--ink" x="250" y="276" width="224" height="68"/>
+  <text class="p-label p-inverse" x="266" y="296">SERVER · WOODBURY SOLVE</text>
+  <line class="p-inverse-hair" x1="266" y1="304" x2="458" y2="304"/>
+  <text class="p-text p-inverse" x="266" y="320">Sketched Gram statistics</text>
+  <text class="p-text p-inverse" x="266" y="334">Linear · Conv2d · 14 tests</text>
+
+  <path class="p-arrow" d="M474 310 H500" marker-end="url(#arrow-fd)"/>
+
+  <rect class="p-box" x="502" y="276" width="244" height="68"/>
+  <text class="p-label" x="516" y="296">AGGREGATED</text>
+  <text class="p-serif" x="516" y="320" font-size="20">Update</text>
+  <text class="p-label p-accent" x="516" y="334">SHARED MODEL</text>
+
+  <!-- communication saving -->
+  <line class="p-hair" x1="54" y1="358" x2="746" y2="358"/>
+  <text class="p-label" x="54" y="378">COMMUNICATION PER CLIENT · PER ROUND</text>
+  <text class="p-text" x="54" y="406">Full Gram 43.5 MB</text>
+  <line class="p-bar p-bar--full" x1="200" y1="401" x2="420" y2="401"/>
+  <text class="p-text" x="440" y="406">Sketch 1.45 MB</text>
+  <line class="p-bar p-bar--sketch" x1="556" y1="401" x2="564" y2="401"/>
+
+{% when 'nexus' %}
+  <rect class="p-line" x="34" y="34" width="732" height="392" rx="0"/>
+  <text class="p-label" x="54" y="62">FIG. 03 / PROVENANCE-AWARE RETRIEVAL</text>
+  <text class="p-label p-end" x="746" y="62">MCP · NOTION · AUDIT</text>
+  <line class="p-hair" x1="54" y1="78" x2="746" y2="78"/>
+
+  <!-- source stack -->
+  <text class="p-label" x="54" y="110">NOTION RECORDS</text>
+  {% for i in (0..3) %}
+  <rect class="p-box" x="{{ i | times: 6 | plus: 54 }}" y="{{ i | times: 18 | plus: 126 }}" width="128" height="34"/>
+  <line class="p-hair" x1="{{ i | times: 6 | plus: 68 }}" y1="{{ i | times: 18 | plus: 138 }}" x2="{{ i | times: 6 | plus: 160 }}" y2="{{ i | times: 18 | plus: 138 }}"/>
+  {% endfor %}
+  <text class="p-text" x="66" y="234">versioned source</text>
+
+  <path class="p-arrow" d="M214 166 H268" marker-end="url(#arrow-nx)"/>
+  <defs><marker id="arrow-nx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+
+  <!-- retrieval -->
+  <rect class="p-box" x="280" y="122" width="176" height="86"/>
+  <text class="p-label" x="296" y="146">HYBRID RETRIEVAL</text>
+  <text class="p-text" x="296" y="170">provenance attached to</text>
+  <text class="p-text" x="296" y="188">every retrieved passage</text>
+  <text class="p-label p-accent" x="296" y="204">SOURCE · DATE · RECORD</text>
+
+  <path class="p-arrow" d="M368 208 V239" marker-end="url(#arrow-nx)"/>
+
+  <!-- evidence check diamond -->
+  <g transform="translate(368 292) rotate(45)">
+    <rect class="p-box p-box--ink" x="-36" y="-36" width="72" height="72"/>
+  </g>
+  <text class="p-label p-inverse p-mid" x="368" y="290">EVIDENCE</text>
+  <text class="p-label p-inverse p-mid" x="368" y="304">CHECK</text>
+
+  <path class="p-arrow" d="M419 292 H486" marker-end="url(#arrow-nx)"/>
+  <path class="p-arrow" d="M368 343 V366 H468" marker-end="url(#arrow-nx)"/>
+
+  <!-- outcomes -->
+  <rect class="p-box" x="500" y="258" width="130" height="68"/>
+  <text class="p-text" x="514" y="286">Answer with</text>
+  <text class="p-text" x="514" y="304">citations</text>
+  <text class="p-label p-accent" x="480" y="339">STALE / CONFLICTING</text>
+  <rect class="p-box p-box--clay" x="480" y="350" width="150" height="42"/>
+  <text class="p-text" x="494" y="368">Surface conflict</text>
+  <text class="p-text" x="494" y="384">or abstain</text>
+
+  <!-- action gate -->
+  <line class="p-hair" x1="650" y1="108" x2="650" y2="414"/>
+  <text class="p-label" x="670" y="132">MCP ACTIONS</text>
+  <rect class="p-box" x="670" y="148" width="76" height="56"/>
+  <text class="p-label p-mid" x="708" y="172">APPROVAL</text>
+  <text class="p-label p-mid" x="708" y="186">GATE</text>
+  <path class="p-line" d="M708 204 V258" stroke-dasharray="3 4"/>
+  <text class="p-label p-end" x="746" y="280">WRITE</text>
+  <text class="p-label p-end" x="746" y="294">TO NOTION</text>
+
+  <!-- audit strip -->
+  <line class="p-hair" x1="54" y1="404" x2="630" y2="404"/>
+  <text class="p-label" x="54" y="422">EVERY STEP RECORDED</text>
+  <text class="p-label p-end" x="630" y="422">AUDIT LOG</text>
+
+{% when 'criticx' %}
+  <rect class="p-line" x="34" y="34" width="732" height="392" rx="0"/>
+  <text class="p-label" x="54" y="62">FIG. 04 / SINGLE-SCREEN CRITIQUE FLOW</text>
+  <text class="p-label p-end" x="746" y="62">SCREENSHOT → CRITIQUE → SVG</text>
+  <line class="p-hair" x1="54" y1="78" x2="746" y2="78"/>
+  <defs><marker id="arrow-cx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+
+  <!-- uploaded screenshot A (generic image icon, not a fabricated UI) -->
+  <rect class="p-box p-box--cream" x="62" y="112" width="130" height="72"/>
+  <rect class="p-line" x="96" y="126" width="62" height="38"/>
+  <circle class="p-fill-accent" cx="112" cy="138" r="4"/>
+  <path class="p-line" d="M100 160 L116 144 L128 154 L140 142 L154 160"/>
+  <text class="p-label" x="62" y="202">SCREENSHOT A</text>
+
+  <!-- optional comparison screenshot B -->
+  <rect class="p-line" x="62" y="238" width="130" height="72" stroke-dasharray="3 4"/>
+  <rect class="p-line" x="96" y="252" width="62" height="38"/>
+  <circle class="p-fill-accent" cx="112" cy="264" r="4"/>
+  <path class="p-line" d="M100 286 L116 270 L128 280 L140 268 L154 286"/>
+  <text class="p-label" x="62" y="328">SCREENSHOT B</text>
+  <text class="p-label p-sub" x="62" y="342">OPTIONAL A/B</text>
+
+  <path class="p-line" d="M192 148 H216"/>
+  <path class="p-line" d="M192 274 H216"/>
+  <path class="p-line" d="M216 148 V274"/>
+  <path class="p-arrow" d="M216 179 H236" marker-end="url(#arrow-cx)"/>
+
+  <!-- vision model -->
+  <rect class="p-box" x="236" y="132" width="212" height="94"/>
+  <text class="p-label" x="250" y="156">OPENROUTER VISION MODEL</text>
+  <text class="p-text" x="250" y="184">reads the screenshot directly</text>
+  <text class="p-text" x="250" y="204">against design fundamentals</text>
+
+  <path class="p-arrow" d="M342 226 V248" marker-end="url(#arrow-cx)"/>
+
+  <!-- structured critique -->
+  <rect class="p-box p-box--cream" x="236" y="248" width="212" height="92"/>
+  <text class="p-label" x="250" y="270">STRUCTURED CRITIQUE</text>
+  <line class="p-hair" x1="250" y1="278" x2="434" y2="278"/>
+  <text class="p-text" x="250" y="298">observations + suggested fixes</text>
+  <text class="p-text" x="250" y="316">selected by the designer</text>
+
+  <!-- apply fixes to SVG output -->
+  <path class="p-arrow" d="M448 294 H548" marker-end="url(#arrow-cx)"/>
+  <text class="p-label p-mid" x="498" y="284">APPLY FIXES</text>
+
+  <!-- SVG redesign concept -->
+  <rect class="p-box p-box--cream" x="548" y="124" width="190" height="198"/>
+  <text class="p-label" x="562" y="146">SVG REDESIGN CONCEPT</text>
+  <path class="p-curve" d="M582 276 C582 202 620 176 648 176 C678 176 700 200 700 226 C700 252 678 268 650 268 C616 268 592 250 590 220"/>
+  <rect class="p-handle" x="577" y="211" width="10" height="10"/>
+  <rect class="p-handle" x="643" y="171" width="10" height="10"/>
+  <rect class="p-handle" x="695" y="221" width="10" height="10"/>
+  <rect class="p-handle" x="645" y="263" width="10" height="10"/>
+  <line class="p-hair" x1="562" y1="282" x2="724" y2="282"/>
+  <text class="p-text" x="562" y="298">new proposal,</text>
+  <text class="p-text" x="562" y="314">not a pixel edit</text>
+  <text class="p-label p-accent" x="548" y="342">DOWNLOAD SVG</text>
+
+  <!-- footer note -->
+  <line class="p-hair" x1="54" y1="360" x2="746" y2="360"/>
+  <text class="p-text" x="54" y="386">The exported SVG is a new design proposal, not a pixel-level edit of the uploaded screenshot.</text>
+
+{% when 'rfire' %}
+  <rect class="p-line" x="34" y="34" width="732" height="392" rx="0"/>
+  <text class="p-label" x="54" y="62">FIG. 05 / SELECTIVE RECEIVER</text>
+  <text class="p-label p-end" x="746" y="62">IN PROGRESS · RESULTS PENDING</text>
+  <line class="p-hair" x1="54" y1="78" x2="746" y2="78"/>
+
+  <!-- waveform -->
+  <path class="p-wave" d="M58 180 L74 180 L82 146 L94 212 L106 156 L118 198 L130 172 L142 186 L158 180 L174 180 L182 142 L194 216 L206 160 L218 200 L230 174 L242 186 L258 180 L274 180 L282 150 L294 206 L306 168 L318 192 L330 176 L342 184 H356"/>
+  <text class="p-label" x="58" y="242">RECEIVED QPSK</text>
+  <path class="p-arrow" d="M370 180 H406" marker-end="url(#arrow-rf)"/>
+  <defs><marker id="arrow-rf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+
+  <rect class="p-box" x="418" y="140" width="174" height="80"/>
+  <text class="p-label" x="434" y="164">MATCHED FILTER</text>
+  <text class="p-label p-accent" x="434" y="184">+ LMMSE ESTIMATE</text>
+  <text class="p-text" x="434" y="206">classical first pass</text>
+
+  <path class="p-arrow" d="M592 180 H628" marker-end="url(#arrow-rf)"/>
+
+  <!-- confidence diamond -->
+  <g transform="translate(676 180) rotate(45)">
+    <rect class="p-box p-box--ink" x="-46" y="-46" width="92" height="92"/>
+  </g>
+  <text class="p-label p-inverse p-mid" x="676" y="177">CONFIDENCE</text>
+  <text class="p-label p-inverse p-mid" x="676" y="191">CHECK</text>
+
+  <!-- accept branch -->
+  <path class="p-arrow" d="M722 180 H750 V116" marker-end="url(#arrow-rf)"/>
+  <text class="p-label p-accent p-end" x="746" y="99">ACCEPT</text>
+
+  <!-- low confidence branch -->
+  <path class="p-arrow" d="M676 226 V252 H489 V270" marker-end="url(#arrow-rf)"/>
+  <text class="p-label" x="512" y="242">LOW CONFIDENCE</text>
+
+  <rect class="p-box p-box--clay" x="404" y="276" width="170" height="68"/>
+  <text class="p-label" x="420" y="300">NEURAL</text>
+  <text class="p-label" x="420" y="314">SIGNAL SEPARATION</text>
+  <text class="p-text" x="420" y="334">invoked when needed</text>
+
+  <path class="p-arrow" d="M404 310 H350" marker-end="url(#arrow-rf)"/>
+  <rect class="p-box" x="200" y="282" width="142" height="56"/>
+  <text class="p-label p-mid" x="271" y="306">RE-CHECK</text>
+  <text class="p-label p-mid" x="271" y="320">CONFIDENCE</text>
+  <path class="p-arrow" d="M200 310 H150 V256" marker-end="url(#arrow-rf)"/>
+  <text class="p-label p-accent" x="68" y="278">ACCEPT</text>
+  <text class="p-label" x="58" y="296">OR ABSTAIN</text>
+
+  <line class="p-hair" x1="54" y1="386" x2="746" y2="386"/>
+  <text class="p-label" x="54" y="410">EVALUATING: ERROR · GOODPUT · EARLY EXIT · UNFAMILIAR INTERFERENCE</text>
+  <text class="p-label p-end" x="746" y="410">MIT RF CHALLENGE</text>
+
+{% endcase %}
+</svg>
